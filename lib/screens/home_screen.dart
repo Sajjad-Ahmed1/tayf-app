@@ -148,8 +148,8 @@ class _ConnectionSummary extends StatelessWidget {
     }
 
     final caption = <String>[
-      if (state.network?.ssid != null) state.network!.ssid!,
-      if (state.connected != null) state.connected!.band,
+      if (state.network?.ssid != null) ArFormat.ltr(state.network!.ssid!),
+      if (state.connected != null) ArFormat.ltr(state.connected!.band),
       if (last != null) 'آخر فحص ${ArFormat.ago(last.at)}',
     ].join(' · ');
 

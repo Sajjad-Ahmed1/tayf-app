@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'screens/diagnostics_screen.dart';
@@ -14,6 +16,15 @@ import 'widgets/tab_switcher.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  // Fonts are bundled in assets/google_fonts — never download at runtime
+  // (works offline on first launch, no request to Google).
+  GoogleFonts.config.allowRuntimeFetching = false;
+  LicenseRegistry.addLicense(() async* {
+    for (final f in ['ReadexPro', 'GeistMono']) {
+      yield LicenseEntryWithLineBreaks(
+          ['google_fonts'], await rootBundle.loadString('assets/licenses/OFL-$f.txt'));
+    }
+  });
   runApp(const TayfApp());
   AppState.I.start();
 }

@@ -294,8 +294,8 @@ class ConnectedNetworkRow extends StatelessWidget {
     final p = (n?.level ?? Level.good).palette(context);
     final parts = <String>[
       'متصل',
-      if (n != null) n.band,
-      if (n != null) n.security,
+      if (n != null) ArFormat.ltr(n.band),
+      if (n != null) ArFormat.ltr(n.security),
       if (n != null) 'إشارة ${n.quality}',
     ];
     final br = BorderRadius.circular(Rad.md);

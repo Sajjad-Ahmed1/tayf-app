@@ -144,16 +144,20 @@ class NpButton extends StatelessWidget {
           onTap: enabled ? onPressed : null,
           child: Container(
             height: 40,
-            padding: const EdgeInsets.symmetric(horizontal: Sp.lg),
+            padding: const EdgeInsets.symmetric(horizontal: Sp.md),
             alignment: Alignment.center,
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              if (busy)
-                SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: fg))
-              else if (icon != null)
-                NpIcon(icon!, size: 18, color: fg),
-              if (busy || icon != null) const SizedBox(width: Sp.sm),
-              Flexible(child: Text(label, style: T.labelM(fg), overflow: TextOverflow.ellipsis)),
-            ]),
+            // Scale down rather than truncate on narrow phones.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                if (busy)
+                  SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: fg))
+                else if (icon != null)
+                  NpIcon(icon!, size: 18, color: fg),
+                if (busy || icon != null) const SizedBox(width: Sp.sm),
+                Text(label, style: T.labelM(fg), maxLines: 1),
+              ]),
+            ),
           ),
         ),
       ),

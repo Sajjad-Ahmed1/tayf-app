@@ -94,11 +94,19 @@ class PasswordStrength {
   static String _human(double s) {
     if (s < 1) return 'فوري';
     if (s < 60) return 'ثوانٍ';
-    if (s < 3600) return '${(s / 60).round()} دقيقة';
-    if (s < 86400) return '${(s / 3600).round()} ساعة';
-    if (s < 2.6e6) return '${(s / 86400).round()} يوماً';
-    if (s < 3.15e7) return '${(s / 2.6e6).round()} شهراً';
-    if (s < 3.15e9) return '${(s / 3.15e7).round()} سنة';
+    if (s < 3600) return _ar((s / 60).round(), 'دقيقة', 'دقيقتان', 'دقائق');
+    if (s < 86400) return _ar((s / 3600).round(), 'ساعة', 'ساعتان', 'ساعات');
+    if (s < 2.6e6) return _ar((s / 86400).round(), 'يوم', 'يومان', 'أيام', many: 'يوماً');
+    if (s < 3.15e7) return _ar((s / 2.6e6).round(), 'شهر', 'شهران', 'أشهر', many: 'شهراً');
+    if (s < 3.15e9) return _ar((s / 3.15e7).round(), 'سنة', 'سنتان', 'سنوات');
     return 'قرون';
+  }
+
+  /// Arabic number agreement: 1 → "دقيقة", 2 → "دقيقتان", 3–10 → "3 دقائق", 11+ → "11 دقيقة".
+  static String _ar(int n, String one, String two, String few, {String? many}) {
+    if (n <= 1) return one;
+    if (n == 2) return two;
+    if (n <= 10) return '$n $few';
+    return '$n ${many ?? one}';
   }
 }

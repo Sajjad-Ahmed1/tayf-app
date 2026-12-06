@@ -35,6 +35,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   StreamSubscription<bool>? _connSub;
   bool _started = false;
 
+  /// Screenshot/test mode: keep the injected demo state, never touch the
+  /// network, scanner or platform channels.
+  @visibleForTesting
+  bool frozen = false;
+
   TestRecord? get lastTest => history.isEmpty ? null : history.first;
 
   /// The connected network as seen by the scanner (has RSSI, channel, security).
@@ -137,11 +142,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> refreshNetwork() async {
+    if (frozen) return;
     network = await _net.current();
     notifyListeners();
   }
 
   Future<void> scanNearby() async {
+    if (frozen) return;
     if (scan.status != ScanStatus.ok) {
       scan = const ScanOutcome(ScanStatus.loading);
       notifyListeners();
@@ -152,6 +159,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<DiagReport> runDiagnostics() async {
+    if (frozen && diag != null) return diag!;
     if (diagRunning && diag != null) return diag!;
     diagRunning = true;
     notifyListeners();

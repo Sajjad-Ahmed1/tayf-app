@@ -7,6 +7,10 @@ class ArFormat {
   // DateTime.weekday: 1 = Monday … 7 = Sunday
   static const weekdays = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
 
+  /// Wraps a Latin token (SSID, "5 GHz", "WPA3") in a left-to-right isolate so
+  /// the bidi algorithm doesn't reorder it inside an Arabic sentence.
+  static String ltr(String s) => '${String.fromCharCode(0x2066)}$s${String.fromCharCode(0x2069)}';
+
   static String weekday(DateTime d) => weekdays[d.weekday - 1];
   static String dayMonth(DateTime d) => '${d.day} ${months[d.month - 1]}';
   static String fullDay(DateTime d) => '${weekday(d)} ${dayMonth(d)}';

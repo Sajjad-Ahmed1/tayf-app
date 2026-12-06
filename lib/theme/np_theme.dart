@@ -7,8 +7,11 @@ import 'np_colors.dart';
 class T {
   static TextStyle _r(double size, FontWeight w, double lh, Color c, {double ls = 0}) =>
       GoogleFonts.readexPro(fontSize: size, fontWeight: w, height: lh / size, color: c, letterSpacing: ls);
+  // Geist Mono has no Arabic glyphs: fall back to Readex Pro for words like
+  // "دقائق" or "معدلك" that appear inside mono strings.
   static TextStyle _m(double size, FontWeight w, double lh, Color c, {double ls = 0}) =>
-      GoogleFonts.geistMono(fontSize: size, fontWeight: w, height: lh / size, color: c, letterSpacing: ls);
+      GoogleFonts.geistMono(fontSize: size, fontWeight: w, height: lh / size, color: c, letterSpacing: ls)
+          .copyWith(fontFamilyFallback: [GoogleFonts.readexPro(fontWeight: w).fontFamily!]);
 
   // Readex Pro
   static TextStyle titleL(Color c) => _r(24, FontWeight.w600, 34, c);
