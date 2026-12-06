@@ -19,7 +19,9 @@ if (hasReleaseKey) {
 
 android {
     namespace = "com.sajjadahmed.tayf"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android 13.x requires compiling against API 37.
+    // (Compile SDK only — targetSdk below stays on Flutter's default.)
+    compileSdk = maxOf(37, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
